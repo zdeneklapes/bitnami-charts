@@ -65,7 +65,7 @@ spec:
             {{- end }}
           {{- end }}
         spec:
-          {{- include "mongodb.imagePullSecrets" . | nindent 10 }}
+          {{- include "mongodb.backup.imagePullSecrets" . | nindent 10 }}
           {{- if .Values.podSecurityContext.enabled }}
           securityContext: {{- include "common.compatibility.renderSecurityContext" (dict "secContext" .Values.podSecurityContext "context" $) | nindent 12 }}
           {{- end }}
@@ -121,7 +121,7 @@ spec:
           {{- end }}
           containers:
           - name: {{ include "mongodb.fullname" . }}-mongodump
-            image: {{ include "mongodb.image" . }}
+            image: {{ include "mongodb.backup.image" . }}
             imagePullPolicy: {{ .Values.image.pullPolicy | quote }}
             env:
               {{- if .Values.auth.enabled }}
@@ -147,6 +147,9 @@ spec:
               {{- if .Values.tls.enabled }}
               - name: MONGODB_CLIENT_EXTRA_FLAGS
                 value: --ssl --sslPEMKeyFile=/certs/mongodb.pem --sslCAFile=/certs/mongodb-ca-cert
+              {{- end }}
+              {{- if .Values.backup.cronjob.extraEnvVars }}
+              {{- include "common.tplvalues.render" (dict "value" .Values.backup.cronjob.extraEnvVars "context" $) | nindent 14 }}
               {{- end }}
             {{- if .Values.backup.cronjob.command }}
             command: {{- include "common.tplvalues.render" (dict "value" .Values.backup.cronjob.command "context" $) | nindent 14 }}

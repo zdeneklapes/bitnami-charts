@@ -100,10 +100,28 @@ Return the proper image name (for the TLS Certs image)
 {{- end -}}
 
 {{/*
+Return the proper MongoDB(R) backup image name
+*/}}
+{{- define "mongodb.backup.image" -}}
+{{- if .Values.backup.image.repository -}}
+{{- include "common.images.image" (dict "imageRoot" .Values.backup.image "global" .Values.global) -}}
+{{- else -}}
+{{- include "mongodb.image" . -}}
+{{- end -}}
+{{- end -}}
+
+{{/*
 Return the proper Docker Image Registry Secret Names
 */}}
 {{- define "mongodb.imagePullSecrets" -}}
 {{- include "common.images.renderPullSecrets" (dict "images" (list .Values.image .Values.metrics.image .Values.volumePermissions.image .Values.tls.image .Values.externalAccess.dnsCheck.image .Values.externalAccess.autoDiscovery.image) "context" $) -}}
+{{- end -}}
+
+{{/*
+Return the proper Docker Image Registry Secret Names for the backup cronjob
+*/}}
+{{- define "mongodb.backup.imagePullSecrets" -}}
+{{- include "common.images.renderPullSecrets" (dict "images" (list .Values.backup.image .Values.tls.image) "context" $) -}}
 {{- end -}}
 
 {{/*

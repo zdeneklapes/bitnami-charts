@@ -265,7 +265,7 @@ tls:
   image:
     registry: docker.io
     repository: bitnami/nginx
-    tag: 1.29.0-debian-12-r5
+    tag: 1.29.0-debian-12-r4
     digest: ""
     pullPolicy: IfNotPresent
     ## Optionally specify an array of imagePullSecrets.
@@ -1388,6 +1388,48 @@ backup:
   ## @param backup.enabled Enable the logical dump of the database "regularly"
   ##
   enabled: false
+  s3:
+    enabled: false
+    credentials:
+      existingSecret: ""
+      accessKeyId: ""
+      secretAccessKey: ""
+      endpointUrl: ""
+      bucketName: ""
+      path: ""
+      path_mode: ""
+      api: ""
+  ## Bitnami MongoDB(R) image
+  ## ref: https://hub.docker.com/r/bitnami/mongodb/tags/
+  ## @param image.registry [default: REGISTRY_NAME] MongoDB(R) image registry
+  ## @param image.repository [default: REPOSITORY_NAME/mongodb] MongoDB(R) image registry
+  ## @skip image.tag MongoDB(R) image tag (immutable tags are recommended)
+  ## @param image.digest MongoDB(R) image digest in the way sha256:aa.... Please note this parameter, if set, will override the tag
+  ## @param image.pullPolicy MongoDB(R) image pull policy
+  ## @param image.pullSecrets Specify docker-registry secret names as an array
+  ## @param image.debug Set to true if you would like to see extra information on logs
+  ##
+  image:
+    registry: ""
+    repository: ""
+    tag: ""
+    digest: ""
+    ## Specify a imagePullPolicy
+    ## ref: https://kubernetes.io/docs/concepts/containers/images/#pre-pulled-images
+    ##
+    pullPolicy: IfNotPresent
+
+    ## Optionally specify an array of imagePullSecrets.
+    ## Secrets must be manually created in the namespace.
+    ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
+    ## e.g:
+    ## pullSecrets:
+    ##   - myRegistryKeySecretName
+    ##
+    pullSecrets: []
+    ## Set to true if you would like to see extra information on logs
+    ##
+    debug: false
   ## Fine tuning cronjob's config
   ##
   cronjob:
@@ -1476,6 +1518,13 @@ backup:
     ## @param backup.cronjob.annotations Set the cronjob annotations
     ##
     annotations: {}
+    ## @param backup.cronjob.extraEnvVars Extra environment variables to add to the backup cronjob
+    ## E.g:
+    ## extraEnvVars:
+    ##   - name: FOO
+    ##     value: BAR
+    ##
+    extraEnvVars: []
     ## Backup container's
     ##
     storage:
@@ -2435,7 +2484,7 @@ metrics:
   image:
     registry: docker.io
     repository: bitnami/mongodb-exporter
-    tag: 0.46.0-debian-12-r0
+    tag: 0.45.0-debian-12-r5
     digest: ""
     pullPolicy: IfNotPresent
     ## Optionally specify an array of imagePullSecrets.
